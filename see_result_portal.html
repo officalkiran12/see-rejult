@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEE Result Portal | Official Government of Nepal</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Tools -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            /* Premium Palette - Azure & Slate */
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.8);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #020617;
+            --bg-card: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+            --glass: rgba(15, 23, 42, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- Header / Navbar --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex: 1;
+            padding: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .hero-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- Cards --- */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 550px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), #6366f1);
+        }
+
+        /* --- Form Elements --- */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.8rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* --- Captcha --- */
+        .captcha-flex {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .captcha-display {
+            background: linear-gradient(45deg, #e2e8f0, #cbd5e1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            color: #1e293b;
+            text-decoration: line-through;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        [data-theme="dark"] .captcha-display {
+            background: linear-gradient(45deg, #1e293b, #334155);
+            color: #f1f5f9;
+        }
+
+        /* --- Buttons --- */
+        .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+            margin-top: 2rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* --- Loader --- */
+        #loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 3rem 0;
+        }
+
+        .pulse-loader {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        /* --- Result Section --- */
+        #resultSection {
+            display: none;
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .grade-sheet {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 3rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .sheet-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .sheet-header h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-cell label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-cell p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* --- Table Styling --- */
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-body);
+            padding: 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        td {
+            padding: 1.25rem 1rem;
+            border-top: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        .grade-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .g-ap { background: #dcfce7; color: #166534; }
+        .g-a { background: #f0fdf4; color: #15803d; }
+        .g-bp { background: #dbeafe; color: #1e40af; }
+        
+        .summary-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--bg-body);
+            border-radius: 16px;
+        }
+
+        .gpa-card h4 { font-size: 3rem; font-weight: 800; color: var(--primary); }
+        .status-card h4 { font-size: 2rem; font-weight: 800; color: var(--success); }
+
+        /* --- Action Toolbar --- */
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background: var(--bg-body);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 640px) {
+            .hero-section h2 { font-size: 1.8rem; }
+            .glass-card { padding: 1.5rem; }
+            .grade-sheet { padding: 1.5rem; }
+            .student-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .summary-flex { flex-direction: column; gap: 1.5rem; text-align: center; }
+            .toolbar { flex-direction: column; width: 100%; }
+            .btn-outline { width: 100%; justify-content: center; }
+            .captcha-flex { flex-direction: column; align-items: stretch; }
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        /* --- Animations --- */
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Success Animation */
+        .success-glow {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4) !important;
+            border-color: var(--success) !important;
+        }
+
+        /* Fail/NG Animation */
+        .fail-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            filter: grayscale(0.8) contrast(1.2);
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 30px rgba(239, 68, 68, 0.4) !important;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Confetti (Success) */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+    </style>
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo-wrap">
+                    <div class="logo-icon">NEB</div>
+                    <div class="logo-text">
+                        <h1>SEE Portal</h1>
+                        <span>Govt. of Nepal</span>
+                    </div>
+                </a>
+                <div class="controls">
+                    <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" onclick="location.reload()" title="Reset">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section fade-in">
+            <h2>Examination Results</h2>
+            <p>Access your Secondary Education Examination (SEE) Supplementary Grade Sheet 2081 online instantly.</p>
+        </section>
+
+        <!-- Search Card -->
+        <div class="glass-card fade-in" id="searchCard">
+            <form id="resultForm">
+                <div class="input-group">
+                    <label>Symbol Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" class="form-input" id="symbol" placeholder="e.g. 00100200" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="text" class="form-input" id="dob" placeholder="YYYY-MM-DD" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Security Verification</label>
+                    <div class="captcha-flex">
+                        <div id="captchaContainer" style="background: var(--bg-body); border-radius: 12px; height: 50px; min-width: 150px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--border);">
+                            <img id="realCaptchaImg" src="" alt="Loading..." style="height: 100%; display: none;">
+                            <div id="mockCaptchaText" class="captcha-display" style="display: none;">7K2W9</div>
+                            <span id="captchaLoading">Loading...</span>
+                        </div>
+                        <button type="button" class="icon-btn" id="refreshRealCaptcha" title="Refresh">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div class="input-wrapper" style="flex: 1;">
+                            <i class="fas fa-shield-alt"></i>
+                            <input type="text" class="form-input" id="captchaInput" placeholder="Enter code" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <span>Retrieve Grade Sheet</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Loader -->
+        <div id="loader">
+            <div class="pulse-loader"></div>
+            <p style="font-weight: 600; color: var(--text-muted);">Securely connecting to database...</p>
+        </div>
+
+        <!-- Result Section -->
+        <section id="resultSection" class="fade-in">
+            <div class="grade-sheet" id="printArea">
+                <div class="sheet-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Emblem_of_Nepal.svg/1200px-Emblem_of_Nepal.svg.png" alt="Emblem" style="height: 80px; margin-bottom: 1rem;">
+                    <p style="font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem;">GOVERNMENT OF NEPAL</p>
+                    <h3>Secondary Education Examination</h3>
+                    <p style="font-weight: 600; letter-spacing: 2px;">GRADE SHEET 2081</p>
+                </div>
+
+                <div class="student-grid">
+                    <div class="info-cell">
+                        <label>Name of Student</label>
+                        <p id="resName">RAM KUMAR SHARMA</p>
+                    </div>
+                    <div class="info-cell">
+                        <label>Symbol Number</label>
+                        <p id="resSymbol">00100200</p>
+                    </div>
+                    <div class="info-cell">
+                        <label>Date of Birth</label>
+                        <p id="resDob">2065-05-12</p>
+                    </div>
+                    <div class="info-cell">
+                        <label>School Name</label>
+                        <p id="resSchool">SHREE JANATA SECONDARY SCHOOL, KATHMANDU</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.N.</th>
+                                <th>Subject Description</th>
+                                <th>Final Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resBody">
+                            <!-- Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-flex">
+                    <div class="gpa-card">
+                        <label style="font-weight: 800; color: var(--text-muted);">FINAL GPA</label>
+                        <h4 id="resGpa">3.45</h4>
+                    </div>
+                    <div class="status-card">
+                        <label style="font-weight: 800; color: var(--text-muted);">RESULT STATUS</label>
+                        <h4 id="resStatus">PASS</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <button class="btn-outline" id="btnBack">
+                    <i class="fas fa-chevron-left"></i>
+                    New Search
+                </button>
+                <button class="btn-outline" id="btnPrint">
+                    <i class="fas fa-print"></i>
+                    Print Sheet
+                </button>
+                <button class="btn-primary" style="width: auto; margin: 0;" id="btnPdf">
+                    <i class="fas fa-file-pdf"></i>
+                    Download PDF
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Government of Nepal. National Examination Board (NEB).</p>
+            <p style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.6;">Powered by Nepal Telecom | IT Directorate</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Core Logic ---
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        if (currentTheme === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // --- Real Captcha Fetching ---
+        let isMockCaptcha = false;
+        async function fetchRealCaptcha() {
+            const loading = document.getElementById('captchaLoading');
+            const img = document.getElementById('realCaptchaImg');
+            const mockText = document.getElementById('mockCaptchaText');
+            
+            loading.style.display = 'block';
+            img.style.display = 'none';
+            mockText.style.display = 'none';
+
+            try {
+                const res = await fetch('http://127.0.0.1:5000/api/get-captcha');
+                const data = await res.json();
+                
+                if (data.success) {
+                    if (data.mock) {
+                        isMockCaptcha = true;
+                        mockText.textContent = generateMockText();
+                        mockText.style.display = 'block';
+                    } else {
+                        isMockCaptcha = false;
+                        img.src = 'data:image/png;base64,' + data.image;
+                        img.style.display = 'block';
+                    }
+                }
+            } catch (err) {
+                console.error("Captcha fetch failed", err);
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function generateMockText() {
+            const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+            let t = '';
+            for(let i=0; i<5; i++) t += chars[Math.floor(Math.random()*chars.length)];
+            currentCaptcha = t;
+            return t;
+        }
+
+        document.getElementById('refreshRealCaptcha').addEventListener('click', fetchRealCaptcha);
+        fetchRealCaptcha();
+
+        // --- Auto-format DOB (20071012 -> 2007-10-12) ---
+        document.getElementById('dob').addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            if (val.length >= 8) {
+                let formatted = val.substring(0, 4) + '-' + val.substring(4, 6) + '-' + val.substring(6, 8);
+                e.target.value = formatted;
+            }
+        });
+
+        // --- Form Submission ---
+        const resultForm = document.getElementById('resultForm');
+        const searchCard = document.getElementById('searchCard');
+        const loader = document.getElementById('loader');
+        const resultSection = document.getElementById('resultSection');
+
+        resultForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const symbol = document.getElementById('symbol').value;
+            const dob = document.getElementById('dob').value;
+            const captcha = document.getElementById('captchaInput').value.toUpperCase();
+
+            if(isMockCaptcha && captcha !== currentCaptcha) {
+                alert("Invalid Captcha!");
+                fetchRealCaptcha();
+                return;
+            }
+
+            // UI Transitions
+            searchCard.style.display = 'none';
+            document.querySelector('.hero-section').style.display = 'none';
+            loader.style.display = 'flex';
+
+            try {
+                // Connect to the Backend API (Flask)
+                const response = await fetch('http://127.0.0.1:5000/api/result', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symbol_number: symbol, dob: dob, captcha: captcha })
+                });
+
+                const result = await response.json();
+
+                if(result.success) {
+                    populateResult(result.data);
+                    loader.style.display = 'none';
+                    resultSection.style.display = 'block';
+                } else {
+                    throw new Error(result.error || "Result not found");
+                }
+            } catch (err) {
+                if (err.name === 'TypeError' && err.message === 'Failed to fetch') {
+                    alert("Backend server is not reachable. Please make sure the Flask app is running at http://127.0.0.1:5000");
+                } else {
+                    alert(err.message);
+                }
+                loader.style.display = 'none';
+                searchCard.style.display = 'block';
+                document.querySelector('.hero-section').style.display = 'block';
+                fetchRealCaptcha();
+            }
+        });
+
+        function populateResult(data) {
+            const sheet = document.getElementById('printArea');
+            sheet.classList.remove('success-glow', 'fail-shake');
+
+            document.getElementById('resName').textContent = data.name;
+            document.getElementById('resSymbol').textContent = data.symbol_number;
+            document.getElementById('resDob').textContent = data.dob;
+            document.getElementById('resSchool').textContent = data.school;
+            document.getElementById('resGpa').textContent = data.gpa;
+            
+            const statusEl = document.getElementById('resStatus');
+            statusEl.textContent = data.result;
+
+            if (data.result.includes('PASS')) {
+                statusEl.style.color = 'var(--success)';
+                sheet.classList.add('success-glow');
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#2563eb', '#10b981', '#f59e0b']
+                });
+            } else {
+                statusEl.style.color = 'var(--danger)';
+                sheet.classList.add('fail-shake');
+            }
+
+            const resBody = document.getElementById('resBody');
+            resBody.innerHTML = '';
+            
+            const subjects = data.subjects;
+            let index = 1;
+            for (const [sub, grade] of Object.entries(subjects)) {
+                const tr = document.createElement('tr');
+                let badgeClass = 'g-bp';
+                if(grade.includes('A+')) badgeClass = 'g-ap';
+                else if(grade.includes('A')) badgeClass = 'g-a';
+
+                tr.innerHTML = `
+                    <td>${index++}</td>
+                    <td>${sub}</td>
+                    <td><span class="grade-badge ${badgeClass}">${grade}</span></td>
+                `;
+                resBody.appendChild(tr);
+            }
+        }
+
+        // --- Back ---
+        document.getElementById('btnBack').addEventListener('click', () => {
+            resultSection.style.display = 'none';
+            searchCard.style.display = 'block';
+            document.querySelector('.hero-section').style.display = 'block';
+            generateCaptcha();
+        });
+
+        // --- PDF ---
+        document.getElementById('btnPdf').addEventListener('click', () => {
+            const element = document.getElementById('printArea');
+            const opt = {
+                margin: 0.5,
+                filename: `SEE_Result_${document.getElementById('resSymbol').textContent}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
+
+        // --- Print ---
+        document.getElementById('btnPrint').addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+
+</body>
+</html>
